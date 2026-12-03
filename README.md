@@ -21,8 +21,8 @@
 3. **Hatter icon theme**  
    Downloads and applies the Hatter icon theme for a cleaner desktop look.
 
-4. **Migrates Flatpaks to Flathub**  
-   Removes Fedora Flatpak remotes, adds Flathub, and installs a curated set of essential Flatpaks.
+4. **Migrates Fedora apps to Flatpaks and adds the Flathub and FlatPark remote repositories**  
+   Removes Fedora Flatpak remotes, adds Flathub and FlatPark, and installs a curated set of essential Flatpaks.
 
 ## Flatpaks included
 
@@ -72,5 +72,6 @@ systemctl reboot
 
 - [Fedora Atomic Desktops](https://fedoraproject.org/pt-br/atomic-desktops/)
 - [Flathub](https://flathub.org/)
+- [FlatPark](https://flatpark.org/)
 - [Hatter](https://github.com/Mibea/Hatter)
 
