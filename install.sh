@@ -68,11 +68,12 @@ if git clone --depth 1 https://github.com/Mibea/Hatter.git "$HATTER_DIR"; then
 fi
 rm -rf "$HATTER_DIR"
 
-# 4. ---------------- Flathub Flatpak ----------------
-echo -e "\n▶ Starting Flatpak Flathub Migration..."
+# 4. ---------------- FLATHUB, FLATPARK E PACOTES FLATPAK ----------------
+echo -e "\n▶ Starting Flatpak Remotes Configuration (Flathub & FlatPark)..."
 pkill -f gnome-software || true
 flatpak config --system --set languages "pt" || true
 sudo flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+sudo flatpak remote-add --if-not-exists --system flatpark https://dl.flatpark.org/flatpark.flatpakrepo
 
 # Cleanly retrieves the IDs of apps originating from the Fedora repository
 apps_fedora=$(flatpak list --system --columns=application,origin | awk '$2 ~ /^fedora(-testing)?$/ {print $1}')
@@ -118,17 +119,17 @@ echo "Installing packages from Flathub..."
 if flatpak install --system --assumeyes flathub "${lista_apps[@]}"; then
     sudo flatpak remote-delete fedora --force 2>/dev/null || true
     sudo flatpak remote-delete fedora-testing --force 2>/dev/null || true
-    sudo flatpak uninstall --system --unused --assumeyes
+    sudo flatpak uninstall --system --unused --assumeyes || true
     status_flatpak="${GREEN} ✓${NC}"
 fi
 
 # 5. ---------------- Summary of Conclusions ----------------
 echo -e "\n"
 echo "▶ Summary: " 
-echo -e " $status_network Network wait-online desabled"
+echo -e " $status_network Network wait-online disabled"
 echo -e " $status_fonts Office Fonts"
 echo -e " $status_icons Hatter Icons Theme"
-echo -e " $status_flatpak Flatpak Migration to Flathub"
+echo -e " $status_flatpak Flatpak Migration to Flathub & FlatPark"
 echo ""
 echo "▶ GNOME Extension suggestions: "
 echo ""
