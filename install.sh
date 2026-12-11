@@ -100,7 +100,6 @@ lista_apps=(
     org.gnome.font-viewer
     org.gnome.TextEditor
     org.gnome.Evince
-    org.gnome.baobab
     org.gnome.Calculator
     org.gnome.clocks
     org.gnome.FileRoller
